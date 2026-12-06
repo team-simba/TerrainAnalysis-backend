@@ -18,7 +18,6 @@ start.cmd         closed network (Windows): starts the site on the server's Node
 scripts/          prepareOffline.ts (bundles Node.js + MongoDB + builds), throw-away dev/E2E servers
 test/             vitest (unit, geospatial, API integration on a throw-away MongoDB)
 docs/             decisions, progress, architecture, API, data contracts, accuracy, offline
-reference/        the earlier Python implementation and its tests (kept for comparison during the port)
 ```
 
 ## Development

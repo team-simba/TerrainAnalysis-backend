@@ -1,0 +1,9 @@
+{
+  "tile": "Copernicus_DSM_COG_10_N32_00_E034_00_DEM",
+  "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E034_00_DEM/Copernicus_DSM_COG_10_N32_00_E034_00_DEM.tif",
+  "retrieved_at": "2026-11-05",
+  "size_bytes": 6011978,
+  "http_last_modified": "Mon, 09 May 2022 14:15:37 GMT",
+  "sha256": "da4d0a275b1a8336339ef406f5bed556d512025d7caeda4a1203c92af7c55616",
+  "licence": "Copernicus DEM GLO-30 public \u2013 see copernicus-glo30-n32e035.dataset.json for licence and attribution"
+}

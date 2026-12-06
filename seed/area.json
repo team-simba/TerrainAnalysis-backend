@@ -1,0 +1,14 @@
+{
+  "_comment": "The fixed simulation area: created (if missing) and made active on every start-up and after a backup restore; an installed area follows this file (boundary, dataset). Data, not code - see backend/app/services/fixed_area.py and docs/DECISIONS.md D-042, D-060. Boundary: Israel and surroundings (rectangle chosen by the user on 2026-11-12, closed LINESTRING, explicit CRS).",
+  "area_id": "e1f6fcc0d76e444da57571cc035f96b5",
+  "name": "תיחום גדול לדוגמא",
+  "source_crs": "EPSG:4326",
+  "boundary_wkt": "LINESTRING(34.15 33.7, 36.1 33.7, 36.1 29.3, 34.15 29.3, 34.15 33.7)",
+  "dataset_id": "copernicus-s2-israel",
+  "home_view_bbox": [
+    34.4,
+    31.2,
+    35.65,
+    32.35
+  ]
+}

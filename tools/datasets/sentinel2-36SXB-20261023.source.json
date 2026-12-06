@@ -1,0 +1,13 @@
+{
+  "product": "Sentinel-2 L2A true colour (TCI), scene S2A_36SXB_20261023_0_L2A, cloud cover 0.0036 %",
+  "acquired": "2026-10-23",
+  "resolution_m": 10,
+  "crs": "EPSG:32636",
+  "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/S/XB/2026/10/S2A_36SXB_20261023_0_L2A/TCI.tif",
+  "processing": "area window copied without resampling (deployment/datasets/fetch_sentinel2_clip.py)",
+  "size_bytes": 17898758,
+  "sha256": "98048c4d83e2b0dda42422d6258ea1bf4c4fc2afb38aaba819b13f33f17417c8",
+  "licence": "Copernicus Sentinel data – free, full and open (offline storage allowed)",
+  "attribution": "Contains modified Copernicus Sentinel data 2026",
+  "geometric_accuracy_note": "Sentinel-2 L2A absolute geolocation spec ~ 1 pixel (10 m); not validated locally"
+}

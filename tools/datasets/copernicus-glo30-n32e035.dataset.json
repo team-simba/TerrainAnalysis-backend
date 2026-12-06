@@ -1,0 +1,32 @@
+{
+  "id": "copernicus-glo30-n32e035",
+  "name": "Copernicus DEM GLO-30 – אריח N32 E035",
+  "version": "2022-05-09",
+  "status": "UNVERIFIED",
+  "source": "Copernicus DEM GLO-30 (public), tile Copernicus_DSM_COG_10_N32_00_E035_00_DEM, official distribution via the AWS Open Data registry bucket copernicus-dem-30m. Retrieved 2026-11-05.",
+  "horizontal_crs": "EPSG:4326",
+  "vertical_datum": "EGM2008 (orthometric heights, per product specification)",
+  "elevation": "Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif",
+  "imagery": null,
+  "derived_imagery": "hillshade",
+  "resolution_m": 30,
+  "acquisition_date": "2011–2015 (TanDEM-X acquisitions)",
+  "accuracy": {
+    "surface_type": "DSM – includes buildings and vegetation (not a bare-earth DTM)",
+    "product_spec_absolute_vertical_le90_m": 4,
+    "spec_note": "Target specification from the Copernicus DEM product documentation. NOT validated for this area.",
+    "local_validation": "none"
+  },
+  "license": {
+    "name": "Copernicus DEM licence – GLO-30 public: free of charge, worldwide, for any purpose, attribution required",
+    "attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "offline_storage_allowed": true
+  },
+  "download": {
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E035_00_DEM/Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif",
+    "retrieved_at": "2026-11-05",
+    "size_bytes": 44324196,
+    "http_last_modified": "Mon, 09 May 2022 14:15:38 GMT",
+    "sha256": "5b088dc8b6d9fab50873ea6daf7459141b4ee2e52cdd23b73297adf6bf602d22"
+  }
+}

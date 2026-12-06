@@ -1,0 +1,10 @@
+node_modules
+dist
+data
+.e2e
+.env
+*.env
+.git
+reference
+test
+seed/datasets/*/*.tif

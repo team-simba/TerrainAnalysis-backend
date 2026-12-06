@@ -1,0 +1,14 @@
+node_modules/
+dist/
+data/
+!data/.gitkeep
+seed/datasets/*/*.tif
+.env
+*.env
+!.env.example
+!*.example.env
+coverage/
+.e2e/
+deployment/dist/
+runtime/
+offline-settings.env

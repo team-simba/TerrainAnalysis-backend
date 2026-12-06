@@ -1,0 +1,17 @@
+# Render Blueprint – the backend (API + map) as a Docker web service; the UI is on Vercel (TA_CORS_ORIGINS). Secrets are entered in the Render
+# dashboard (sync: false), never stored here.
+services:
+  - type: web
+    name: terrain-analysis
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    region: virginia  # same region as the Atlas cluster (AWS us-east-1) – ~1 ms per query instead of ~150
+    plan: free  # no payment details needed; sleeps after ~15 min idle (first request then takes ~1 min)
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: TA_MONGO_URI
+        sync: false
+      - key: TA_MONGO_DB
+        value: terrain_analysis
+      - key: TA_CORS_ORIGINS
+        sync: false

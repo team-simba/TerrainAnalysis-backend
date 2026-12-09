@@ -15,6 +15,7 @@ import * as raster from "../services/datasets/raster.js";
 import type { RasterHandle } from "../services/datasets/raster.js";
 import * as registry from "../services/datasets/registry.js";
 import { fixedAreaId } from "../services/fixedArea.js";
+import { safeName } from "../services/datasets/safeName.js";
 import { areaBoundary } from "../services/geometry/boundary.js";
 import { CrsValidationError, bbox, classifyContainment, readWkt, transformCoords } from "../services/geometry/core.js";
 import * as engine from "../services/measurement/engine.js";
@@ -204,8 +205,8 @@ async function handleFor(datasetId: string, kind: "elevation" | "imagery"): Prom
  */
 function tileCache(d: DatasetDoc, kind: string, z: number, x: number, y: number): string | null {
   if (d.status === "DEMO") return null;
-  const version = (d.version || "0").replace(/[^A-Za-z0-9._+-]/g, "_");
-  return path.join(dirs.tiles(), d._id.replace(/[^A-Za-z0-9._-]/g, "_"), `${version}-s${raster.TILE_STYLE}`, kind,
+  // safe on every file system, so the data folder can be copied to another computer (see safeName.ts)
+  return path.join(dirs.tiles(), safeName(d._id), `${safeName(d.version || "0")}-s${raster.TILE_STYLE}`, kind,
     String(z), String(x), `${y}.bin`);
 }
 
@@ -356,7 +357,7 @@ router.get(
     if (d === null) throw new ApiError(404, "dataset_not_found", "מאגר הנתונים לא נמצא");
     if (!d.imagery_path || !d.coverage_wkt) throw new ApiError(404, "no_imagery", "אין תצלום מקומי במאגר זה");
     const cov = bbox(readWkt(d.coverage_wkt)) as raster.Bounds;
-    const cache = path.join(dirs.terrain(), `surround-s${raster.SURROUND_STYLE}-${d._id}-${d.version}.jpg`);
+    const cache = path.join(dirs.terrain(), `surround-s${raster.SURROUND_STYLE}-${safeName(d._id)}-${safeName(d.version || "0")}.jpg`);
     if (!fs.existsSync(cache)) {
       const [, handle] = await handleFor(datasetId, "imagery");
       fs.mkdirSync(path.dirname(cache), { recursive: true });

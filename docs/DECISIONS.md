@@ -505,3 +505,11 @@ side by side and `start.cmd` runs `src/offline.ts`:
   offline-settings.env or, when empty, the MongoDB service on the same computer (127.0.0.1:27017); it only creates its
   own database (`TA_MONGO_DB`, default terrain_analysis). `--bundle-runtime` keeps the self-contained variant above.
   Backups of the database follow the network's MongoDB procedure (mongodump); uploaded files are in `data/media`.
+
+**D-081 · Cache file names are safe on every file system.** The tile and surround caches were named after the dataset
+version (`dem-2022-05-09+s2-2026-08-24..2026-09-16+cog1`). `+` and `..` are refused by OneDrive/SharePoint, some zip
+tools and FAT/exFAT drives, so copying a working `data` folder to another computer failed. `safeName()`
+(`src/services/datasets/safeName.ts`) keeps plain names as they are and turns any other name into letters, digits, `_`
+and `-` plus a short hash of the original (two versions never share a folder). Only the names on disk change: the
+dataset version, the API and the UI are unchanged. Caches written under the old names are not read any more (they are
+rebuilt on demand) and can be deleted (`data/tiles`, `data/terrain/surround-*`).

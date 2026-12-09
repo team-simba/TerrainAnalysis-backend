@@ -15,6 +15,7 @@ import type { DatasetDoc, SimulationAreaDoc } from "../db/models.js";
 import { get, ins, upd, updMany } from "../db/mongo.js";
 import { log } from "../log.js";
 import * as registry from "./datasets/registry.js";
+import { safeName } from "./datasets/safeName.js";
 import { applyBoundary, boundaryFeature, parseBoundary } from "./geometry/boundary.js";
 import { bbox, parseWkt, readWkt, toGeojson, writeWkt, type Geometry } from "./geometry/core.js";
 
@@ -86,7 +87,7 @@ async function ensureDataset(spec: FixedAreaSpec): Promise<DatasetDoc | null> {
     log.info(`fixed area dataset ${spec.dataset_id}: ${tv} -> ${sv}`);
     await registry.closeAllHandles();
     fs.rmSync(target, { recursive: true, force: true });
-    fs.rmSync(path.join(dirs.tiles(), spec.dataset_id), { recursive: true, force: true });
+    fs.rmSync(path.join(dirs.tiles(), safeName(spec.dataset_id)), { recursive: true, force: true });
   }
   let ds: DatasetDoc | null;
   if (!fs.existsSync(path.join(target, "dataset.json"))) {

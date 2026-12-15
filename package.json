@@ -16,6 +16,7 @@
     "preview:seed": "tsx scripts/throwawayServer.ts preview --seed",
     "prepare-offline": "tsx scripts/prepareOffline.ts",
     "prepare-docker": "node scripts/prepareDocker.mjs",
+    "download-usb": "node scripts/downloadUsb.mjs",
     "start:offline": "node dist/offline.js"
   },
   "dependencies": {

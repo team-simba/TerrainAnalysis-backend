@@ -37,6 +37,10 @@ Run `start.cmd` on Windows or `sh start.sh` on Linux. The site is at http://127.
 The target needs Docker with Compose and AVX support. The launcher verifies the archive, loads both images
 and runs Compose with builds and pulls disabled. MongoDB has a private network and no published port.
 
+On a connected Windows workstation with Node 22, curl.exe and tar.exe, double-click `prepare-usb.cmd`
+or run `npm run download-usb` from the backend to download and verify the latest tested release into
+`../USB/TerrainAnalysis`. Use `prepare-usb.cmd E:` to choose another drive. This requires no local Docker installation.
+
 To rebuild on a connected machine, check out both projects side by side. With Node 22+ and Linux Docker
 available, run `npm run prepare-docker` in the backend. The output is `deployment/dist/TerrainAnalysis`.
 The build verifies the two local map rasters against the dataset manifest, fetching missing files from

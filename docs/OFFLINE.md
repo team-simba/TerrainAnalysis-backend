@@ -1,4 +1,22 @@
-# Offline operation and Windows packaging
+# Offline Docker deployment
+
+The current Docker distribution is the **TerrainAnalysis-USB-linux-amd64.zip** release asset.
+The connected build and download commands are in [README.md](../README.md). The target only needs
+the extracted folder and a working Linux/amd64 Docker engine with Compose.
+
+- `deployment/usb/compose.yaml` has no build steps. Both services have `pull_policy: never`.
+- The launchers verify and load `images.tar.gz` before starting the project. The site is published on
+  loopback only. MongoDB runs as a one-member replica set on a private, internal Docker network.
+- Docker volumes hold the database, configuration and application data. Stopping the project keeps them.
+- The frontend uses same-origin APIs and serves Cesium, fonts, terrain and imagery locally.
+- The release workflow tests a cold import on internal networks, checks both types of tiles and
+  recreates the services to check persistence. See [the Hebrew guide](../deployment/usb/guide.html).
+
+For the separate Windows installation without Docker, see [INSTALL-he.md](../INSTALL-he.md).
+
+## Historical notes on the retired desktop installer
+
+The following records describe the earlier Python package and do not apply to the Docker release.
 
 ## Guarantees in code
 - Backend binds `127.0.0.1` only; CORS only allows `http://127.0.0.1|localhost:*`.
@@ -10,7 +28,7 @@
   (`'unsafe-eval'` is needed by protobufjs inside Cesium; it grants no network access).
 - The launcher sets `PROJ_NETWORK=OFF` and disables GDAL's curl access; PROJ/GDAL data files are bundled.
 
-## Closed-network server (current route)
+## Previous closed-network server
 Since the move to MongoDB (D-063) the closed network runs the server image with its own MongoDB on one Linux server:
 since D-080 the two project folders run on a Windows server with nothing installed (`start.cmd`, bundled Node.js +
 MongoDB) – see `INSTALL-he.md` and D-080. The Docker kit (D-078) and the Windows desktop package below are superseded.

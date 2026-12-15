@@ -1,4 +1,14 @@
-# התקנת חדר ניתוח ברשת סגורה (Windows)
+# התקנת חדר ניתוח ברשת סגורה
+
+## הפעלה עם Docker ללא אינטרנט
+
+הורידו במחשב מחובר את קובץ `TerrainAnalysis-USB-linux-amd64.zip` מתוך
+[הגרסה האחרונה](https://github.com/team-simba/TerrainAnalysis-backend/releases/latest).
+חלצו והעבירו את כל תיקיית `TerrainAnalysis` ליעד. נדרשים Docker במצב Linux containers ו־Compose מותקנים מראש במחשב x64 עם AVX.
+פתחו את `guide.html` שבחבילה. ב־Windows הפעילו את `start.cmd` שבתיקייה שחילצתם וב־Linux הריצו `sh start.sh`.
+הכתובת היא http://127.0.0.1:8080 במחשב היעד. אין להריץ `docker build` במחשב המנותק.
+
+## הפעלה ישירה ב־Windows ללא Docker
 
 כל המערכת נמצאת בשתי תיקיות:
 - **`TerrainAnalysis-backend`** – השרת: הקוד הבנוי, כל החבילות, המפה של האזור הקבוע, וקובץ ההפעלה `start.cmd`.

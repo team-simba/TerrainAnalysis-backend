@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדר ניתוח | הפעלה ללא אינטרנט</title>
+<style>
+body{font:18px/1.6 Arial,sans-serif;color:#183443;max-width:780px;margin:3rem auto;padding:0 1rem}
+h1,h2,a{color:#075f60}code,pre{direction:ltr;unicode-bidi:isolate;background:#ecf4f4;padding:.18em .35em;border-radius:4px}
+pre{overflow:auto;padding:1em}li{margin:.6em 0}small{display:block;border-top:1px solid #abc;padding-top:.6em}
+</style>
+<h1>חדר ניתוח | הפעלה ללא אינטרנט</h1>
+<p>החבילה כוללת את האתר, השרת, MongoDB והמפות. אין צורך ב־Node.js, ב־npm או בבניית תמונות במחשב היעד.</p>
+<h2>לפני ההעברה</h2>
+<p>נדרש Docker פעיל עם Docker Compose מודרני (גרסה 2.20 ומעלה) במצב Linux containers, מחשב x64 עם AVX ודפדפן עם WebGL. מומלץ להשאיר לפחות 8GB פנויים באחסון של Docker. התקנת Docker ותשתית Linux ב־Windows צריכות להיות מוכנות מראש.</p>
+<ol>
+<li>העתיקו את כל תיקיית <code>TerrainAnalysis</code> מה־USB לדיסק המקומי. אם הורדתם ZIP, חלצו אותו. השאירו את <code>images.tar.gz</code> כמו שהוא.</li>
+<li>הפעילו את Docker. ב־Windows לחצו פעמיים על <code>start.cmd</code>. ב־Linux פתחו מסוף בתיקייה והריצו <code>sh start.sh</code>.</li>
+<li>המתינו לבדיקת הקובץ, לטעינת שתי התמונות ולמצב תקין של מסד הנתונים והאתר. בפעם הראשונה המפה מועתקת לאחסון המקומי של Docker.</li>
+<li>פתחו את <a dir="ltr" href="http://127.0.0.1:8080">http://127.0.0.1:8080</a> באותו מחשב. הגדירו סיסמה ב״מצב מדריך״ ובדקו שהמפה מופיעה. הכתובת זמינה רק במחשב הזה.</li>
+</ol>
+<h2>עצירה והפעלה חוזרת</h2>
+<p>לעצירה ב־Windows הריצו <code>stop.cmd</code> או הריצו מהתיקייה <code>docker compose stop</code>. להפעלה חוזרת השתמשו באותו קובץ הפעלה, או הריצו <code>docker compose start</code> אם הקונטיינרים כבר קיימים.</p>
+<p>הנתונים נשמרים ב־volumes של הפרויקט <code>terrain-analysis</code> בתוך Docker. ה־USB אינו גיבוי של הנתונים. לפני עדכון גבו את מסד הנתונים והקבצים. אל תמחקו את ה־volumes ואל תריצו <code>docker compose down -v</code>.</p>
+<h2>אם ההפעלה נכשלת</h2>
+<p>ודאו ש־Docker פועל במצב Linux, שיש מקום בדיסק ושפורט 8080 פנוי. אם בדיקת SHA256 נכשלה, העתיקו שוב את החבילה המלאה. לבדיקת המצב והיומנים פתחו מסוף בתיקייה והריצו</p>
+<pre>docker compose ps -a
+docker compose logs --tail 60</pre>
+<p>אפשר לוודא שהשרת מחובר ל־MongoDB דרך <a href="http://127.0.0.1:8080/api/v1/health" dir="ltr">/api/v1/health</a>. חפשו <code>"status":"ok"</code>.</p>
+<small dir="ltr">© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. Contains modified Copernicus Sentinel data 2026.</small>
+</html>

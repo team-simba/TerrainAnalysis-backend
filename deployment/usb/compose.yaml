@@ -1,0 +1,72 @@
+name: terrain-analysis
+services:
+  mongo:
+    image: terrain-local/mongo:8.0.40
+    pull_policy: never
+    platform: linux/amd64
+    restart: unless-stopped
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    environment:
+      MONGOSH_DISABLE_TELEMETRY: "1"
+    volumes:
+      - database:/data/db
+      - config:/data/configdb
+    networks: [database]
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --norc
+        - --eval
+        - |
+          try { rs.status() } catch (e) {
+            if (e.code !== 94) throw e;
+            rs.initiate({_id:"rs0", members:[{_id:0, host:"mongo:27017"}]});
+          }
+          quit(db.hello().isWritablePrimary ? 0 : 1)
+      start_period: 45s
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  app:
+    image: terrain-local/app:offline
+    pull_policy: never
+    platform: linux/amd64
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      TA_MONGO_URI: mongodb://mongo:27017/?replicaSet=rs0
+    volumes:
+      - files:/data
+    networks: [default, database]
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - |
+          (async () => {
+            const get = async path => (await fetch('http://127.0.0.1:8080/api/v1/' + path)).json();
+            const health = await get('health');
+            const areas = await get('simulation-areas');
+            if (health.status !== 'ok' || !areas.some(a => a.is_active && a.dataset_id === 'copernicus-s2-israel')) process.exit(1);
+          })().catch(() => process.exit(1))
+      start_period: 60s
+      interval: 10s
+      timeout: 8s
+      retries: 12
+
+networks:
+  database:
+    internal: true
+
+volumes:
+  database:
+  config:
+  files:

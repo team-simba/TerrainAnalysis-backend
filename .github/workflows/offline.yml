@@ -1,0 +1,59 @@
+name: Offline Docker USB
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: TerrainAnalysis-backend
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: team-simba/TerrainAnalysis-frontend
+          ref: bd3286e963ecc4cce73a95ce271de3f0384dbfd5
+          path: TerrainAnalysis-frontend
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and export Linux images
+        working-directory: TerrainAnalysis-backend
+        run: npm run prepare-docker
+      - name: Test a cold load without external networking, then restart using the USB launcher
+        working-directory: TerrainAnalysis-backend/deployment/dist/TerrainAnalysis
+        run: |
+          set -euxo pipefail
+          trap 'docker compose logs --tail 80' ERR
+          docker compose config -q
+          docker image rm terrain-local/app:offline terrain-local/mongo:8.0.40
+          sha256sum -c SHA256SUMS
+          docker load -i images.tar.gz
+          echo 'networks: {default: {internal: true}}' > ../isolated.yaml
+          docker compose -f compose.yaml -f ../isolated.yaml up -d --no-build --pull never --wait --wait-timeout 240
+          docker compose exec -T app node --input-type=module < ../../smoke.mjs
+          docker compose exec -T app touch /data/marker
+          docker compose exec -T mongo mongosh --quiet --eval 'db.usb_test.insertOne({_id:1})'
+          docker compose -f compose.yaml -f ../isolated.yaml down
+          sh start.sh
+          curl --fail http://127.0.0.1:8080/api/v1/health
+          docker compose exec -T app test -f /data/marker
+          docker compose exec -T mongo mongosh --quiet --eval 'quit(db.usb_test.findOne({_id:1}) ? 0 : 1)'
+          docker compose stop
+      - name: Publish tested package
+        working-directory: TerrainAnalysis-backend/deployment/dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip -0r TerrainAnalysis-USB-linux-amd64.zip TerrainAnalysis
+          sha256sum TerrainAnalysis-USB-linux-amd64.zip > USB-SHA256SUMS.txt
+          gh release create "offline-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}" \
+            --target "$GITHUB_SHA" --title "Terrain Analysis | Offline Docker USB #${GITHUB_RUN_NUMBER}" \
+            --notes "Download TerrainAnalysis-USB-linux-amd64.zip, extract and open guide.html. Includes both Docker images, UI, MongoDB and maps. Requires Docker with Compose on Linux/amd64 (also Docker Desktop in Linux containers mode). Frontend $(git -C ../../../TerrainAnalysis-frontend rev-parse HEAD). Map attribution and checksums in the maps-cog1-2026-09 release." \
+            TerrainAnalysis-USB-linux-amd64.zip USB-SHA256SUMS.txt

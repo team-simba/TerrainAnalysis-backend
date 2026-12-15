@@ -1,3 +1,4 @@
+# Online Render build only. For an offline installation, use the USB release (see INSTALL-he.md).
 # Backend container (Node + Express + the map). Data lives in MongoDB (TA_MONGO_URI); the container keeps the map
 # rasters and the tile cache.
 #

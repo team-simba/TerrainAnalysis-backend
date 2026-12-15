@@ -15,6 +15,7 @@
     "preview": "tsx scripts/throwawayServer.ts preview",
     "preview:seed": "tsx scripts/throwawayServer.ts preview --seed",
     "prepare-offline": "tsx scripts/prepareOffline.ts",
+    "prepare-docker": "node scripts/prepareDocker.mjs",
     "start:offline": "node dist/offline.js"
   },
   "dependencies": {
